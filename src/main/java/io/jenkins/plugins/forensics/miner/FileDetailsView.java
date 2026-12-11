@@ -1,10 +1,10 @@
 package io.jenkins.plugins.forensics.miner;
 
-import edu.hm.hafner.echarts.LineSeries;
-import edu.hm.hafner.echarts.LineSeries.FilledMode;
-import edu.hm.hafner.echarts.LineSeries.StackedMode;
-import edu.hm.hafner.echarts.LinesChartModel;
-import edu.hm.hafner.echarts.LinesDataSet;
+import edu.hm.hafner.echarts.line.LineSeries;
+import edu.hm.hafner.echarts.line.LineSeries.FilledMode;
+import edu.hm.hafner.echarts.line.LineSeries.StackedMode;
+import edu.hm.hafner.echarts.line.LinesChartModel;
+import edu.hm.hafner.echarts.line.LinesDataSet;
 import hudson.model.ModelObject;
 import hudson.model.Run;
 import io.jenkins.plugins.datatables.DefaultAsyncTableContentProvider;
@@ -228,10 +228,10 @@ public class FileDetailsView extends DefaultAsyncTableContentProvider implements
             return model;
         }
 
-        private Map<String, Integer> computeSeries(final CommitDiffItem commit) {
-            Map<String, Integer> commitChanges = new HashMap<>();
-            commitChanges.put(ADDED_KEY, commit.getTotalAddedLines());
-            commitChanges.put(DELETED_KEY, commit.getTotalDeletedLines());
+        private Map<String, Double> computeSeries(final CommitDiffItem commit) {
+            Map<String, Double> commitChanges = new HashMap<>();
+            commitChanges.put(ADDED_KEY, (double) commit.getTotalAddedLines());
+            commitChanges.put(DELETED_KEY, (double) commit.getTotalDeletedLines());
             return commitChanges;
         }
     }

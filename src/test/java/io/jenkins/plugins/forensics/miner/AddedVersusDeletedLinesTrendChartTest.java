@@ -6,8 +6,8 @@ import static org.mockito.Mockito.*;
 
 import edu.hm.hafner.echarts.BuildResult;
 import edu.hm.hafner.echarts.ChartModelConfiguration;
-import edu.hm.hafner.echarts.LinesDataSet;
-import edu.hm.hafner.echarts.SeriesBuilder;
+import edu.hm.hafner.echarts.line.LinesDataSet;
+import edu.hm.hafner.echarts.line.SeriesBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;

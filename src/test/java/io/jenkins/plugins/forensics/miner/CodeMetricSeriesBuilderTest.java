@@ -18,7 +18,7 @@ class CodeMetricSeriesBuilderTest {
 
         assertThat(new CodeMetricSeriesBuilder().computeSeries(action))
                 .containsExactly(
-                        entry(CodeMetricSeriesBuilder.LOC_KEY, totalLinesOfCode),
-                        entry(CodeMetricSeriesBuilder.CHURN_KEY, totalChurn));
+                        entry(CodeMetricSeriesBuilder.LOC_KEY, (double) totalLinesOfCode),
+                        entry(CodeMetricSeriesBuilder.CHURN_KEY, (double) totalChurn));
     }
 }

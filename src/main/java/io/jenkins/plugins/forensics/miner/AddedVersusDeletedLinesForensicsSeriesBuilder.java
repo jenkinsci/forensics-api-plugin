@@ -1,6 +1,6 @@
 package io.jenkins.plugins.forensics.miner;
 
-import edu.hm.hafner.echarts.SeriesBuilder;
+import edu.hm.hafner.echarts.line.SeriesBuilder;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,14 +14,14 @@ class AddedVersusDeletedLinesForensicsSeriesBuilder extends SeriesBuilder<Forens
     static final String DELETED = "deleted";
 
     @Override
-    protected Map<String, Integer> computeSeries(final ForensicsBuildAction current) {
+    protected Map<String, Double> computeSeries(final ForensicsBuildAction current) {
         return computeAddedVsDeletedSeries(current.getCommitStatistics());
     }
 
-    static Map<String, Integer> computeAddedVsDeletedSeries(final CommitStatistics commitStatistics) {
-        Map<String, Integer> series = new HashMap<>();
-        series.put(ADDED, commitStatistics.getAddedLines());
-        series.put(DELETED, commitStatistics.getDeletedLines());
+    static Map<String, Double> computeAddedVsDeletedSeries(final CommitStatistics commitStatistics) {
+        Map<String, Double> series = new HashMap<>();
+        series.put(ADDED, (double) commitStatistics.getAddedLines());
+        series.put(DELETED, (double) commitStatistics.getDeletedLines());
         return series;
     }
 }

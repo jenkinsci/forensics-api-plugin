@@ -1,6 +1,6 @@
 package io.jenkins.plugins.forensics.miner;
 
-import edu.hm.hafner.echarts.SeriesBuilder;
+import edu.hm.hafner.echarts.line.SeriesBuilder;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -16,7 +16,7 @@ class RelativeCountForensicsSeriesBuilder extends SeriesBuilder<ForensicsBuildAc
     static final String COMMITS_KEY = "commits";
 
     @Override
-    protected Map<String, Integer> computeSeries(final ForensicsBuildAction current) {
+    protected Map<String, Double> computeSeries(final ForensicsBuildAction current) {
         CommitStatistics commitStatistics;
         if (current.getTotalLinesOfCode() == 0) {
             commitStatistics = current.getResult().getLatestStatistics();
@@ -26,11 +26,11 @@ class RelativeCountForensicsSeriesBuilder extends SeriesBuilder<ForensicsBuildAc
         return computeRelativeCountStatistics(commitStatistics);
     }
 
-    static Map<String, Integer> computeRelativeCountStatistics(final CommitStatistics commitStatistics) {
-        Map<String, Integer> series = new HashMap<>();
-        series.put(AUTHORS_KEY, commitStatistics.getAuthorCount());
-        series.put(FILES_KEY, commitStatistics.getFilesCount());
-        series.put(COMMITS_KEY, commitStatistics.getCommitCount());
+    static Map<String, Double> computeRelativeCountStatistics(final CommitStatistics commitStatistics) {
+        Map<String, Double> series = new HashMap<>();
+        series.put(AUTHORS_KEY, (double) commitStatistics.getAuthorCount());
+        series.put(FILES_KEY, (double) commitStatistics.getFilesCount());
+        series.put(COMMITS_KEY, (double) commitStatistics.getCommitCount());
         return series;
     }
 }

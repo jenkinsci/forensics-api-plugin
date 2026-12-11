@@ -17,8 +17,8 @@ class AddedVersusDeletedLinesForensicsSeriesBuilderTest {
         when(actionStub.getCommitStatistics()).thenReturn(createCommitStatistics(1, 2));
 
         assertThat(new AddedVersusDeletedLinesForensicsSeriesBuilder().computeSeries(actionStub))
-                .containsEntry(ADDED, 1)
-                .containsEntry(DELETED, 2);
+                .containsEntry(ADDED, 1.0)
+                .containsEntry(DELETED, 2.0);
     }
 
     private CommitStatistics createCommitStatistics(final int added, final int deleted) {
