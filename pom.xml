@@ -48,6 +48,8 @@
 
     <!-- Library Dependencies Versions -->
     <testcontainers.version>2.0.5</testcontainers.version>
+    <metrics-aggregation.version>2.218.vd7cb_d10710dd</metrics-aggregation.version>
+    <coverage-model.version>0.86.0</coverage-model.version>
 
   </properties>
 
@@ -78,6 +80,12 @@
       <groupId>io.jenkins.plugins</groupId>
       <artifactId>jquery3-api</artifactId>
     </dependency>
+    <dependency>
+      <groupId>io.jenkins.plugins</groupId>
+      <artifactId>metrics-aggregation</artifactId>
+      <version>${metrics-aggregation.version}</version>
+      <optional>true</optional>
+    </dependency>
 
     <dependency>
       <groupId>io.jenkins.plugins</groupId>
@@ -86,6 +94,10 @@
     <dependency>
       <groupId>org.jenkins-ci.plugins</groupId>
       <artifactId>branch-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.jenkins-ci.plugins</groupId>
+      <artifactId>variant</artifactId>
     </dependency>
 
     <dependency>
@@ -106,6 +118,14 @@
     </dependency>
 
     <!-- Test Dependencies -->
+    <dependency>
+      <groupId>edu.hm.hafner</groupId>
+      <artifactId>coverage-model</artifactId>
+      <version>${coverage-model.version}</version>
+      <classifier>tests</classifier>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>io.jenkins.plugins</groupId>
       <artifactId>plugin-util-api</artifactId>
