@@ -1,7 +1,9 @@
 package io.jenkins.plugins.forensics.miner;
 
-import static io.jenkins.plugins.forensics.assertions.Assertions.*;
-import static org.mockito.ArgumentMatchers.*;
+import static io.jenkins.plugins.forensics.assertions.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 import edu.hm.hafner.echarts.PieChartModel;
@@ -25,6 +27,7 @@ import tools.jackson.databind.ObjectMapper;
  * @author Johannes Walter
  * @author Ullrich Hafner
  */
+@SuppressWarnings("PMD.ControlFlowInTest")
 class ForensicsViewModelTest {
     private static final String SCM_KEY = "scmKey";
     private static final String FILE_NAME = "file.name";

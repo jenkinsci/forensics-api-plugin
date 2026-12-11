@@ -1,6 +1,6 @@
 package io.jenkins.plugins.forensics.reference;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import edu.hm.hafner.util.FilteredLog;
 import hudson.model.FreeStyleProject;
@@ -88,6 +88,7 @@ class SimpleReferenceRecorderITest extends IntegrationTestWithJenkinsPerSuite {
     @ParameterizedTest(name = "[{index}] Required result: \"{0}\"")
     @ValueSource(strings = {"SUCCESS", "UNSTABLE", ""})
     @Issue("JENKINS-72015")
+    @SuppressWarnings("PMD.ControlFlowInTest")
     void shouldSkipFailedBuildsIfResultIsWorseThanRequired(final String requiredResult) {
         var reference = createPipeline();
         reference.setDefinition(createPipelineScript("""
