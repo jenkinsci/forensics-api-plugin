@@ -48,10 +48,21 @@
 
     <!-- Library Dependencies Versions -->
     <testcontainers.version>2.0.5</testcontainers.version>
-    <metrics-aggregation.version>2.218.vd7cb_d10710dd</metrics-aggregation.version>
+    <metrics-aggregation.version>2.237.vc80b_52ca_f152</metrics-aggregation.version>
     <coverage-model.version>0.86.0</coverage-model.version>
 
   </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- Minimum version required by the metrics aggregation plugin -->
+      <dependency>
+        <groupId>io.jenkins.plugins</groupId>
+        <artifactId>data-tables-api</artifactId>
+        <version>2.3.8-1673.vf661a_d2c895c</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 
   <dependencies>
     <dependency>
