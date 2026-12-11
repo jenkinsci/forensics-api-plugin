@@ -48,7 +48,7 @@
 
     <!-- Library Dependencies Versions -->
     <testcontainers.version>2.0.5</testcontainers.version>
-    <metrics-aggregation.version>2.237.vc80b_52ca_f152</metrics-aggregation.version>
+    <metrics-aggregation.version>2.247.vb_cc7a_3174fb_e</metrics-aggregation.version>
     <coverage-model.version>0.86.0</coverage-model.version>
 
   </properties>
