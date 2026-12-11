@@ -2,14 +2,15 @@ package io.jenkins.plugins.forensics.miner;
 
 import edu.hm.hafner.echarts.BuildResult;
 import edu.hm.hafner.echarts.ChartModelConfiguration;
-import edu.hm.hafner.echarts.LinesChartModel;
+import edu.hm.hafner.echarts.JacksonFacade;
+import edu.hm.hafner.echarts.line.LinesChartModel;
 import edu.hm.hafner.util.VisibleForTesting;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.model.Job;
 import hudson.model.Run;
-import io.jenkins.plugins.echarts.AsyncConfigurableTrendJobAction;
 import io.jenkins.plugins.echarts.BuildActionIterator;
+import io.jenkins.plugins.echarts.TrendChartJobAction;
 import java.util.Optional;
 import java.util.function.Predicate;
 import org.apache.commons.lang3.Strings;
@@ -21,7 +22,7 @@ import org.apache.commons.lang3.Strings;
  *
  * @author Ullrich Hafner
  */
-public class ForensicsJobAction extends AsyncConfigurableTrendJobAction<ForensicsBuildAction> {
+public class ForensicsJobAction extends TrendChartJobAction<ForensicsBuildAction> {
     static final String ICON = "symbol-solid/microscope plugin-font-awesome-api";
     static final String FORENSICS_ID = "forensics";
 
@@ -119,7 +120,7 @@ public class ForensicsJobAction extends AsyncConfigurableTrendJobAction<Forensic
     }
 
     private ChartType getChart(final String configuration) {
-        var type = getStringFromJson(configuration, "chartType", "files");
+        var type = new JacksonFacade().getString(configuration, "chartType", "files");
         for (ChartType chartType : ChartType.values()) {
             if (Strings.CI.equals(type, (CharSequence) chartType.name())) {
                 return chartType;

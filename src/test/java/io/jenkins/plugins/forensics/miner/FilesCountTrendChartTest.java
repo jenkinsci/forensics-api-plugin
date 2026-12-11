@@ -5,7 +5,7 @@ import static net.javacrumbs.jsonunit.assertj.JsonAssertions.*;
 
 import edu.hm.hafner.echarts.BuildResult;
 import edu.hm.hafner.echarts.ChartModelConfiguration;
-import edu.hm.hafner.echarts.LineSeries;
+import edu.hm.hafner.echarts.line.LineSeries;
 import io.jenkins.plugins.echarts.JenkinsPalette;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +27,8 @@ class FilesCountTrendChartTest {
 
         var model = chart.create(results, new ChartModelConfiguration());
 
-        verifySeries(model.getSeries().get(0), JenkinsPalette.BLUE, Messages.TrendChart_Files_Legend_Label(), 10, 20);
+        verifySeries(
+                model.getSeries().get(0), JenkinsPalette.BLUE, Messages.TrendChart_Files_Legend_Label(), 10.0, 20.0);
 
         assertThatJson(model)
                 .node("domainAxisLabels")
@@ -37,17 +38,17 @@ class FilesCountTrendChartTest {
                 .contains("#2");
 
         assertThatJson(model).node("series").isArray().hasSize(1);
-        assertThatJson(model).node("series[0].data").isArray().hasSize(2).containsExactly(10, 20);
+        assertThatJson(model).node("series[0].data").isArray().hasSize(2).containsExactly(10.0, 20.0);
     }
 
     private void verifySeries(
             final LineSeries series,
             final JenkinsPalette normalColor,
             final String newVersusFixedSeriesBuilderName,
-            final int... values) {
+            final double... values) {
         assertThatJson(series).node("itemStyle").node("color").isEqualTo(normalColor.normal());
         assertThatJson(series).node("name").isEqualTo(newVersusFixedSeriesBuilderName);
-        for (int value : values) {
+        for (double value : values) {
             assertThatJson(series).node("data").isArray().hasSize(values.length).contains(value);
         }
     }

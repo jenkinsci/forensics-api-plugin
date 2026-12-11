@@ -16,13 +16,13 @@ class RelativeCountCommitStatisticsSeriesBuilderTest {
 
         var relativeCountCommitStatisticsSeriesBuilder = new RelativeCountCommitStatisticsSeriesBuilder();
         var commitStatisticsBuildActionStub = getCommitStatisticsBuildActionStub(commitCount, authorCount, filesCount);
-        Map<String, Integer> result =
+        Map<String, Double> result =
                 relativeCountCommitStatisticsSeriesBuilder.computeSeries(commitStatisticsBuildActionStub);
 
         assertThat(result)
-                .containsEntry(COMMITS_KEY, commitCount)
-                .containsEntry(AUTHORS_KEY, authorCount)
-                .containsEntry(FILES_KEY, filesCount);
+                .containsEntry(COMMITS_KEY, (double) commitCount)
+                .containsEntry(AUTHORS_KEY, (double) authorCount)
+                .containsEntry(FILES_KEY, (double) filesCount);
     }
 
     private CommitStatisticsBuildAction getCommitStatisticsBuildActionStub(

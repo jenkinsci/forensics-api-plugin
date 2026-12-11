@@ -48,7 +48,7 @@ class FilesCountSeriesBuilderTest {
 
         assertThat(dataSet.getDataSetIds()).containsExactlyInAnyOrder(TOTALS_KEY);
 
-        assertThat(dataSet.getSeries(TOTALS_KEY)).containsExactly(1);
+        assertThat(dataSet.getSeries(TOTALS_KEY)).containsExactly(1.0);
     }
 
     @Test
@@ -68,6 +68,6 @@ class FilesCountSeriesBuilderTest {
 
         assertThat(dataSet.getDataSetIds()).containsExactlyInAnyOrder(TOTALS_KEY);
 
-        assertThat(dataSet.getSeries(TOTALS_KEY)).containsExactly(2, 3, 4);
+        assertThat(dataSet.getSeries(TOTALS_KEY)).containsExactly(2.0, 3.0, 4.0);
     }
 }

@@ -2,10 +2,10 @@ package io.jenkins.plugins.forensics.miner;
 
 import edu.hm.hafner.echarts.BuildResult;
 import edu.hm.hafner.echarts.ChartModelConfiguration;
-import edu.hm.hafner.echarts.LineSeries;
-import edu.hm.hafner.echarts.LineSeries.FilledMode;
-import edu.hm.hafner.echarts.LineSeries.StackedMode;
-import edu.hm.hafner.echarts.LinesChartModel;
+import edu.hm.hafner.echarts.line.LineSeries;
+import edu.hm.hafner.echarts.line.LineSeries.FilledMode;
+import edu.hm.hafner.echarts.line.LineSeries.StackedMode;
+import edu.hm.hafner.echarts.line.LinesChartModel;
 import io.jenkins.plugins.echarts.JenkinsPalette;
 
 /**

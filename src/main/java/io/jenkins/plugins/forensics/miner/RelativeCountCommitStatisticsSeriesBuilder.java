@@ -2,7 +2,7 @@ package io.jenkins.plugins.forensics.miner;
 
 import static io.jenkins.plugins.forensics.miner.RelativeCountForensicsSeriesBuilder.computeRelativeCountStatistics;
 
-import edu.hm.hafner.echarts.SeriesBuilder;
+import edu.hm.hafner.echarts.line.SeriesBuilder;
 import java.util.Map;
 
 /**
@@ -13,7 +13,7 @@ import java.util.Map;
  */
 class RelativeCountCommitStatisticsSeriesBuilder extends SeriesBuilder<CommitStatisticsBuildAction> {
     @Override
-    protected Map<String, Integer> computeSeries(final CommitStatisticsBuildAction current) {
+    protected Map<String, Double> computeSeries(final CommitStatisticsBuildAction current) {
         return computeRelativeCountStatistics(current.getCommitStatistics());
     }
 }

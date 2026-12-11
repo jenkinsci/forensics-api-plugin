@@ -13,8 +13,8 @@ class AddedVersusDeletedLinesCommitStatisticsSeriesBuilderTest {
         var builder = new AddedVersusDeletedLinesCommitStatisticsSeriesBuilder();
         var actionStub = createCommitStatisticsBuildActionStub(10, 20);
 
-        Map<String, Integer> series = builder.computeSeries(actionStub);
-        assertThat(series).containsEntry(ADDED, 10).containsEntry(DELETED, 20);
+        Map<String, Double> series = builder.computeSeries(actionStub);
+        assertThat(series).containsEntry(ADDED, 10.0).containsEntry(DELETED, 20.0);
     }
 
     private CommitStatisticsBuildAction createCommitStatisticsBuildActionStub(
