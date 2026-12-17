@@ -1,6 +1,5 @@
 package io.jenkins.plugins.forensics.miner;
 
-import edu.hm.hafner.util.VisibleForTesting;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.Extension;
 import hudson.model.Run;
@@ -23,7 +22,6 @@ public class CommitStatisticsDetail extends Detail {
      * @param action
      *         the commit statistics of a repository
      */
-    @VisibleForTesting
     CommitStatisticsDetail(final Run<?, ?> run, final CommitStatisticsBuildAction action) {
         super(run);
 

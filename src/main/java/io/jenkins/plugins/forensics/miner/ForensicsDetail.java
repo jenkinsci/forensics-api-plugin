@@ -1,6 +1,5 @@
 package io.jenkins.plugins.forensics.miner;
 
-import edu.hm.hafner.util.VisibleForTesting;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.Extension;
 import hudson.model.Run;
@@ -24,7 +23,6 @@ public class ForensicsDetail extends Detail {
      * @param action
      *         the SCM forensics of a repository
      */
-    @VisibleForTesting
     ForensicsDetail(final Run<?, ?> run, final ForensicsBuildAction action) {
         super(run);
 

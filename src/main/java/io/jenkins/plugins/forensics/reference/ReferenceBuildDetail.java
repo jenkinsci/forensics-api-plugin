@@ -1,6 +1,5 @@
 package io.jenkins.plugins.forensics.reference;
 
-import edu.hm.hafner.util.VisibleForTesting;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.Extension;
@@ -24,7 +23,6 @@ public class ReferenceBuildDetail extends Detail {
      * @param action
      *         the reference build of this build
      */
-    @VisibleForTesting
     ReferenceBuildDetail(final Run<?, ?> run, final ReferenceBuild action) {
         super(run);
 
