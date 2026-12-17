@@ -1,0 +1,31 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout">
+  <l:dialog title="${%title(it.action.scmKey)}">
+    <!-- The dialog body renders on demand with only "it" and "dialogId" -->
+    <j:set var="action" value="${it.action}"/>
+    <j:set var="s" value="${action.commitStatistics}"/>
+    <ul class="forensics-commit-statistics">
+      <li>
+        ${%commits(s.commitCount)} -
+        <j:choose>
+          <j:when test="${action.hasReferenceBuild()}">
+            ${%compared.reference}
+            <j:out value="${action.referenceBuildLink}"/>
+          </j:when>
+          <j:otherwise>
+            ${%compared.previous}
+          </j:otherwise>
+        </j:choose>
+      </li>
+      <li>${%files(s.filesCount)}</li>
+      <li>${%lines(s.addedLines, s.deletedLines)}</li>
+    </ul>
+  </l:dialog>
+
+  <button class="jenkins-details__item" type="button" data-type="dialog-opener" data-dialog-id="${dialogId}">
+    <div class="jenkins-details__item__icon">
+      <l:icon src="${it.iconClassName}"/>
+    </div>
+    <span>${it.displayName}</span>
+  </button>
+</j:jelly>
