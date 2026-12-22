@@ -1,31 +1,34 @@
 <?jelly escape-by-default='true'?>
-<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson">
+<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson" xmlns:l="/lib/layout">
+  <!-- The new build page shows this summary in its details -->
+  <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag"/>
 
-  <t:summary icon="symbol-diff-stat plugin-forensics-api">
-    <span id="commits-statistics-of-${it.scmKey.hashCode()}">
-      ${%title}: ${it.scmKey}
-      <j:set var="s" value="${it.commitStatistics}"/>
-      <ul>
-        <li>
-          Commits: ${s.commitCount} -
-          <j:choose>
-            <j:when test="${it.hasReferenceBuild()}">
-              compared to target branch build
-              <j:out value="${it.referenceBuildLink}"/>
-            </j:when>
-            <j:otherwise>
-              compared to previous build
-            </j:otherwise>
-          </j:choose>
-        </li>
-        <li>
-          Changed files: ${s.filesCount}
-        </li>
-        <li>
-          Changed lines: ${s.addedLines} added, ${s.deletedLines} deleted
-        </li>
-      </ul>
-    </span>
-  </t:summary>
-
+  <j:if test="${!newBuildPage}">
+    <t:summary icon="symbol-diff-stat plugin-forensics-api">
+      <span id="commits-statistics-of-${it.scmKey.hashCode()}">
+        ${%title}: ${it.scmKey}
+        <j:set var="s" value="${it.commitStatistics}"/>
+        <ul>
+          <li>
+            Commits: ${s.commitCount} -
+            <j:choose>
+              <j:when test="${it.hasReferenceBuild()}">
+                compared to target branch build
+                <j:out value="${it.referenceBuildLink}"/>
+              </j:when>
+              <j:otherwise>
+                compared to previous build
+              </j:otherwise>
+            </j:choose>
+          </li>
+          <li>
+            Changed files: ${s.filesCount}
+          </li>
+          <li>
+            Changed lines: ${s.addedLines} added, ${s.deletedLines} deleted
+          </li>
+        </ul>
+      </span>
+    </t:summary>
+  </j:if>
 </j:jelly>

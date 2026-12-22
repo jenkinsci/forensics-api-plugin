@@ -1,23 +1,26 @@
 <?jelly escape-by-default='true'?>
-<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson"  xmlns:fa="/font-awesome">
+<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson"  xmlns:fa="/font-awesome" xmlns:l="/lib/layout">
+  <!-- The new build page shows this summary in its details -->
+  <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag"/>
 
-  <t:summary icon="symbol-locate plugin-ionicons-api">
-    <span id="reference-build">
-      <j:choose>
-        <j:when test="${it.hasReferenceBuild()}">
-          ${%reference.found}
-          <fa:image-button label="${%Open log messages}" name="circle-info" tooltip="${%icon.info.tooltip}" url="reference" />
-          <ul>
-            <li><j:out value="${it.referenceLink}"/></li>
-          </ul>
-        </j:when>
-        <j:otherwise>
-          ${%reference.notFound}
-          <fa:image-button label="${%Open error messages}" name="triangle-exclamation" tooltip="${%icon.error.tooltip}" url="reference" class="fa-image-button-warning"/>
-        </j:otherwise>
+  <j:if test="${!newBuildPage}">
+    <t:summary icon="symbol-locate plugin-ionicons-api">
+      <span id="reference-build">
+        <j:choose>
+          <j:when test="${it.hasReferenceBuild()}">
+            ${%reference.found}
+            <fa:image-button label="${%Open log messages}" name="circle-info" tooltip="${%icon.info.tooltip}" url="reference" />
+            <ul>
+              <li><j:out value="${it.referenceLink}"/></li>
+            </ul>
+          </j:when>
+          <j:otherwise>
+            ${%reference.notFound}
+            <fa:image-button label="${%Open error messages}" name="triangle-exclamation" tooltip="${%icon.error.tooltip}" url="reference" class="fa-image-button-warning"/>
+          </j:otherwise>
 
-      </j:choose>
-    </span>
-  </t:summary>
-
+        </j:choose>
+      </span>
+    </t:summary>
+  </j:if>
 </j:jelly>

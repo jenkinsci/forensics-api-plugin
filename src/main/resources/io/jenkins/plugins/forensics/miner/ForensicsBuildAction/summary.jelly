@@ -1,23 +1,26 @@
 <?jelly escape-by-default='true'?>
-<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson">
+<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson" xmlns:l="/lib/layout">
+  <!-- The new build page shows this summary in its details -->
+  <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag"/>
 
-  <t:summary icon="symbol-solid/microscope plugin-font-awesome-api">
-    <span id="scm-forensics-of-${it.scmKey.hashCode()}">
-      ${%title}: ${it.scmKey}
-      <j:set var="s" value="${it.result.latestStatistics}"/>
-      <ul>
-        <li>
-          <a href="${it.urlName}">${%summary(size(it.result))}</a>
-          (total lines of code: ${it.result.totalLinesOfCode}, total churn: ${it.result.totalChurn})
-        </li>
-        <li>
-          New commits: ${s.commitCount} (from ${s.authorCount} authors in ${s.filesCount} files)
-        </li>
-        <li>
-          Changed lines: ${s.addedLines} added, ${s.deletedLines} deleted
-        </li>
-      </ul>
-    </span>
-  </t:summary>
-
+  <j:if test="${!newBuildPage}">
+    <t:summary icon="symbol-solid/microscope plugin-font-awesome-api">
+      <span id="scm-forensics-of-${it.scmKey.hashCode()}">
+        ${%title}: ${it.scmKey}
+        <j:set var="s" value="${it.result.latestStatistics}"/>
+        <ul>
+          <li>
+            <a href="${it.urlName}">${%summary(size(it.result))}</a>
+            (total lines of code: ${it.result.totalLinesOfCode}, total churn: ${it.result.totalChurn})
+          </li>
+          <li>
+            New commits: ${s.commitCount} (from ${s.authorCount} authors in ${s.filesCount} files)
+          </li>
+          <li>
+            Changed lines: ${s.addedLines} added, ${s.deletedLines} deleted
+          </li>
+        </ul>
+      </span>
+    </t:summary>
+  </j:if>
 </j:jelly>
