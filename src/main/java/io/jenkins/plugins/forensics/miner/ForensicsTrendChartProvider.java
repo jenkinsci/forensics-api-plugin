@@ -15,7 +15,8 @@ import org.jenkinsci.plugins.variant.OptionalExtension;
  * Provides the trend charts of the forensics plugins for the trend dashboard of the metrics aggregation plugin. For
  * each repository, there are the same charts as in the job page: the number of files, the lines of code and the churn,
  * the added and deleted lines, and the number of authors, commits, and modified files. Only the latter chart of the
- * first repository is shown by default, the other charts can be added by the user.
+ * first repository is shown by default, the other charts can be added by the user. The charts of a repository are
+ * available as soon as at least two builds have results.
  *
  * @author Ullrich Hafner
  */
@@ -43,6 +44,9 @@ public class ForensicsTrendChartProvider extends TrendChartProvider {
         List<TrendChartDefinition> charts = new ArrayList<>();
         for (ForensicsBuildAction action : actions) {
             var history = createHistory(action);
+            if (!hasPreviousResult(history)) {
+                continue;
+            }
             var url = Optional.ofNullable(action.getUrlName()).orElse(ForensicsJobAction.FORENSICS_ID);
             var prefix = url + ".";
             var title = new TitleFactory(action, actions.size() > 1);
@@ -78,6 +82,13 @@ public class ForensicsTrendChartProvider extends TrendChartProvider {
                     .hiddenByDefault());
         }
         return charts;
+    }
+
+    // a trend needs at least two builds, older builds are not loaded
+    private boolean hasPreviousResult(final Iterable<? extends BuildResult<ForensicsBuildAction>> history) {
+        var results = history.iterator();
+        results.next(); // the result of the current build is always available
+        return results.hasNext();
     }
 
     // the history of the results of the same repository, starting with the specified action
