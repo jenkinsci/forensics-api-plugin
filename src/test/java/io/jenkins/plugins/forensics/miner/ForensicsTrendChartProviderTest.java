@@ -31,6 +31,28 @@ class ForensicsTrendChartProviderTest {
     }
 
     @Test
+    void shouldHaveNoChartsForResultsOfSingleBuild() {
+        var action = createAction("forensics", REPOSITORY);
+
+        assertThat(new ForensicsTrendChartProvider().createCharts(createRunWithoutHistory(action)))
+                .isEmpty();
+    }
+
+    @Test
+    void shouldSkipChartsOfNewRepository() {
+        var action = createAction("forensics-1", REPOSITORY);
+        var run = createRunWithoutHistory(createAction("forensics", "git new"), action);
+        addPreviousBuild(run, action);
+
+        var charts = new ForensicsTrendChartProvider().createCharts(run);
+
+        assertThat(charts)
+                .extracting(TrendChartDefinition::getId)
+                .containsExactly("forensics-1.count", "forensics-1.files", "forensics-1.loc", "forensics-1.delta");
+        assertThat(charts.get(0).isVisibleByDefault()).isTrue();
+    }
+
+    @Test
     void shouldCreateChartsOfSingleRepository() {
         var charts = new ForensicsTrendChartProvider().createCharts(createRun(createAction("forensics", REPOSITORY)));
 
@@ -71,8 +93,23 @@ class ForensicsTrendChartProviderTest {
     }
 
     private Run<?, ?> createRun(final ForensicsBuildAction... actions) {
+        var run = createRunWithoutHistory(actions);
+        addPreviousBuild(run, actions);
+        return run;
+    }
+
+    private void addPreviousBuild(final Run<?, ?> run, final ForensicsBuildAction... actions) {
+        Run<?, ?> previous = mock(Run.class);
+        when(previous.getActions(ForensicsBuildAction.class)).thenReturn(List.of(actions));
+        when(run.getPreviousBuild()).thenAnswer(i -> previous);
+    }
+
+    private Run<?, ?> createRunWithoutHistory(final ForensicsBuildAction... actions) {
         Run<?, ?> run = mock(Run.class);
         when(run.getActions(ForensicsBuildAction.class)).thenReturn(List.of(actions));
+        for (ForensicsBuildAction action : actions) {
+            when(action.getOwner()).thenAnswer(i -> run);
+        }
         return run;
     }
 
