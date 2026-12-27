@@ -11,6 +11,8 @@ import java.util.Arrays;
 import java.util.Optional;
 import java.util.StringJoiner;
 import org.apache.commons.lang3.StringUtils;
+import org.jenkinsci.plugins.workflow.cps.Snippetizer;
+import org.jenkinsci.plugins.workflow.steps.CoreStep;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -209,6 +211,36 @@ class SimpleReferenceRecorderITest extends IntegrationTestWithJenkinsPerSuite {
         Run<?, ?> baseline = buildWithResult(job, Result.SUCCESS);
         Run<?, ?> second = buildSuccessfully(job);
         assertThat(findReferenceBuild(second)).contains(baseline);
+    }
+
+    @ParameterizedTest(name = "[{index}] Required result: \"{0}\"")
+    @ValueSource(strings = {"SUCCESS", "FAILURE"})
+    @Issue("JENKINS-75846")
+    void shouldGenerateSnippetForDeclarativePipeline(final String requiredResult) {
+        var recorder = new SimpleReferenceRecorder();
+        recorder.setRequiredBuildResult(requiredResult);
+
+        var snippet = Snippetizer.object2Groovy(new CoreStep(recorder));
+
+        assertThat(snippet).isEqualTo("discoverReferenceBuild requiredBuildResult: '%s'".formatted(requiredResult));
+
+        var job = createPipeline();
+        job.setDefinition(createPipelineScript("""
+                pipeline {
+                    agent any
+                    stages {
+                        stage ('Discover a reference build') {
+                            steps {
+                                SNIPPET
+                            }
+                        }
+                    }
+                }
+                """.replace("SNIPPET", snippet)));
+        Run<?, ?> baseline = buildSuccessfully(job);
+        Run<?, ?> current = buildSuccessfully(job);
+
+        assertThat(findReferenceBuild(current)).contains(baseline);
     }
 
     private String discoverReferenceJob(final String referenceJobName, final String... arguments) {
