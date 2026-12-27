@@ -144,7 +144,10 @@ public class SimpleReferenceRecorder extends Recorder implements SimpleBuildStep
      *
      * @param requiredResult
      *         the minimum required build result
+     * @deprecated use {@link #setRequiredBuildResult(String)} instead, declarative pipelines cannot convert strings to
+     *         {@link Result} instances
      */
+    @Deprecated
     @DataBoundSetter
     public void setRequiredResult(final Result requiredResult) {
         this.requiredResult = requiredResult;
