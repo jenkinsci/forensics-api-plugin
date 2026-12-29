@@ -55,11 +55,32 @@
 
   <dependencyManagement>
     <dependencies>
-      <!-- Minimum version required by the metrics aggregation plugin -->
+      <!-- Minimum versions required by the metrics aggregation plugin, remove when the BOM provides these versions -->
       <dependency>
         <groupId>io.jenkins.plugins</groupId>
         <artifactId>data-tables-api</artifactId>
         <version>2.3.8-1673.vf661a_d2c895c</version>
+      </dependency>
+      <dependency>
+        <groupId>io.jenkins.plugins</groupId>
+        <artifactId>echarts-api</artifactId>
+        <version>6.1.0-1400.va_e72464c2d40</version>
+      </dependency>
+      <dependency>
+        <groupId>io.jenkins.plugins</groupId>
+        <artifactId>plugin-util-api</artifactId>
+        <version>7.1450.v332b_9d8a_c2df</version>
+      </dependency>
+      <dependency>
+        <groupId>io.jenkins.plugins</groupId>
+        <artifactId>plugin-util-api</artifactId>
+        <version>7.1450.v332b_9d8a_c2df</version>
+        <classifier>tests</classifier>
+      </dependency>
+      <dependency>
+        <groupId>io.jenkins.plugins</groupId>
+        <artifactId>prism-api</artifactId>
+        <version>1.30.0-881.v4b_4e37b_95122</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
