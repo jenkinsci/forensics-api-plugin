@@ -1,6 +1,6 @@
 package io.jenkins.plugins.forensics.miner;
 
-import static edu.hm.hafner.coverage.assertions.Assertions.*;
+import static io.jenkins.plugins.forensics.assertions.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import edu.hm.hafner.coverage.FileNode;

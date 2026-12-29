@@ -49,7 +49,6 @@
     <!-- Library Dependencies Versions -->
     <testcontainers.version>2.0.5</testcontainers.version>
     <metrics-aggregation.version>2.301.v32da_c76a_4e5a_</metrics-aggregation.version>
-    <coverage-model.version>0.91.0</coverage-model.version>
 
   </properties>
 
@@ -151,14 +150,6 @@
 
     <!-- Test Dependencies -->
     <dependency>
-      <groupId>edu.hm.hafner</groupId>
-      <artifactId>coverage-model</artifactId>
-      <version>${coverage-model.version}</version>
-      <classifier>tests</classifier>
-      <type>test-jar</type>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
       <groupId>io.jenkins.plugins</groupId>
       <artifactId>plugin-util-api</artifactId>
       <classifier>tests</classifier>
@@ -234,6 +225,10 @@
         <groupId>org.assertj</groupId>
         <artifactId>assertj-assertions-generator-maven-plugin</artifactId>
         <configuration>
+          <classes>
+            <param>edu.hm.hafner.coverage.Node</param>
+            <param>edu.hm.hafner.coverage.FileNode</param>
+          </classes>
           <packages combine.children="append">
             <package>io.jenkins.plugins.forensics</package>
           </packages>
