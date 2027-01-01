@@ -54,6 +54,21 @@ public final class FileStatistics implements Serializable {
         this.fileName = fileName;
     }
 
+    /**
+     * Creates a copy of this instance. Commits that are added to the copy do not change this instance, and vice versa.
+     * The {@link CommitDiffItem} instances themselves are shared.
+     *
+     * @return the copy
+     */
+    public FileStatistics copy() {
+        var copy = new FileStatistics(fileName);
+        copy.creationTime = creationTime;
+        copy.lastModificationTime = lastModificationTime;
+        copy.statistics = statistics;
+        copy.commits = new ArrayList<>(commits);
+        return copy;
+    }
+
     public String getFileName() {
         return fileName.toString();
     }

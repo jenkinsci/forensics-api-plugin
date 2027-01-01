@@ -7,6 +7,7 @@ import edu.hm.hafner.util.TreeStringBuilder;
 import io.jenkins.plugins.forensics.miner.FileStatistics.FileStatisticsBuilder;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
+import org.junitpioneer.jupiter.Issue;
 
 /**
  * Tests the class {@link FileStatistics}.
@@ -72,6 +73,35 @@ class FileStatisticsTest extends SerializableTest<FileStatistics> {
                 .hasCreationTime(ONE_DAY * 2)
                 .hasLinesOfCode(0)
                 .hasAbsoluteChurn(6);
+    }
+
+    @Test
+    @Issue("https://github.com/jenkinsci/git-forensics-plugin/issues/1385")
+    void shouldCreateIndependentCopy() {
+        var original = createSerializable();
+
+        var copy = original.copy();
+        assertThat(copy).isEqualTo(original).isNotSameAs(original);
+
+        copy.inspectCommit(createCommit("copy", "renamed"));
+        assertThat(copy).hasFileName("renamed").hasNumberOfCommits(2);
+        assertThat(original).isEqualTo(createSerializable());
+
+        var unchanged = original.copy();
+        original.inspectCommit(createCommit("original", FILE));
+        assertThat(original).hasNumberOfCommits(2);
+        assertThat(unchanged).isEqualTo(createSerializable());
+    }
+
+    @Test
+    void shouldCopyStatisticsWithoutCommits() {
+        var empty = createStatistics(FILE);
+
+        assertThat(empty.copy()).isEqualTo(empty).hasFileName(FILE).hasNoCommits();
+    }
+
+    private CommitDiffItem createCommit(final String id, final String fileName) {
+        return new CommitDiffItem(id, "another", 2).addLines(1).setNewPath(new TreeStringBuilder().intern(fileName));
     }
 
     @Test
