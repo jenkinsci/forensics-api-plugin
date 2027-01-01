@@ -7,6 +7,7 @@ import edu.hm.hafner.util.TreeString;
 import edu.hm.hafner.util.TreeStringBuilder;
 import io.jenkins.plugins.forensics.miner.FileStatistics.FileStatisticsBuilder;
 import org.junit.jupiter.api.Test;
+import org.junitpioneer.jupiter.Issue;
 
 /**
  * Tests the class {@link RepositoryStatisticsXmlStream}.
@@ -27,6 +28,18 @@ class RepositoryStatisticsXmlStreamTest extends SerializableTest<RepositoryStati
     @Test
     void shouldReadBlamesOfForensics070() {
         assertThatForensicsAreCorrect(read("forensics-0.7.0.xml"));
+    }
+
+    @Test
+    @Issue("https://github.com/jenkinsci/git-forensics-plugin/issues/1385")
+    void shouldCopyStatisticsOfForensics070WithoutCommits() {
+        var original = read("forensics-0.7.0.xml");
+
+        var copy = original.copy();
+
+        assertThat(copy).isEqualTo(original);
+        assertThat(copy.get(ISSUE_BUILDER)).hasNoCommits();
+        assertThatForensicsAreCorrect(copy);
     }
 
     private RepositoryStatistics read(final String fileName) {

@@ -59,6 +59,21 @@ public class RepositoryStatistics implements Serializable {
     }
 
     /**
+     * Creates a copy of this instance. Each {@link FileStatistics} instance is copied as well, so files and commits that
+     * are added to the copy do not change this instance, and vice versa.
+     *
+     * @return the copy
+     */
+    public RepositoryStatistics copy() {
+        var copy = new RepositoryStatistics(latestCommitId);
+        statisticsMapping.forEach((name, file) -> copy.statisticsMapping.put(name, file.copy()));
+        copy.statistics = statistics;
+        copy.totalLinesOfCode = totalLinesOfCode;
+        copy.totalChurn = totalChurn;
+        return copy;
+    }
+
+    /**
      * Called after deserialization to retain backward compatibility.
      *
      * @return this

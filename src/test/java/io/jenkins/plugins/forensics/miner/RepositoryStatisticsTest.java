@@ -6,10 +6,14 @@ import edu.hm.hafner.util.TreeString;
 import edu.hm.hafner.util.TreeStringBuilder;
 import io.jenkins.plugins.forensics.miner.FileStatistics.FileStatisticsBuilder;
 import java.util.Collections;
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Set;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junitpioneer.jupiter.Issue;
 
 /**
  * Tests the class {@link RepositoryStatistics}.
@@ -85,5 +89,58 @@ class RepositoryStatisticsTest {
 
     private CommitDiffItem createCommit() {
         return new CommitDiffItem("SHA", "author", 1).deleteLines(2).addLines(3).setNewPath(FILE_TREE_STRING);
+    }
+
+    @Test
+    @Issue("https://github.com/jenkinsci/git-forensics-plugin/issues/1385")
+    void shouldCreateIndependentCopy() {
+        var original = createStatisticsOfTwoFiles();
+
+        var copy = original.copy();
+        assertThat(copy)
+                .isEqualTo(original)
+                .hasLatestCommitId("SHA")
+                .hasTotalLinesOfCode(150)
+                .hasTotalChurn(150)
+                .hasLatestStatistics(original.getLatestStatistics());
+
+        copy.addAll(List.of(createCommit("2", "A.java", 10), createMove("3", "B.java", "C.java", 1)));
+
+        assertThat(copy).hasOnlyFiles("A.java", "C.java").hasTotalLinesOfCode(161);
+        assertThat(original)
+                .isEqualTo(createStatisticsOfTwoFiles())
+                .hasOnlyFiles("A.java", "B.java")
+                .hasTotalLinesOfCode(150);
+        assertThat(original.get("B.java")).hasFileName("B.java").hasNumberOfCommits(1);
+    }
+
+    @ParameterizedTest(name = "{0} is renamed to {1}")
+    @CsvSource({"Old.java, New.java", "New.java, Old.java"})
+    @Issue("https://github.com/jenkinsci/git-forensics-plugin/issues/1385")
+    void shouldCopyFilesIfOldNameOfRenamedFileIsReused(final String oldName, final String newName) {
+        var original = new RepositoryStatistics();
+        original.addAll(List.of(
+                createCommit("1", oldName, 100), createMove("2", oldName, newName, 1), createCommit("3", oldName, 7)));
+
+        var copy = original.copy();
+
+        assertThat(copy).isEqualTo(original).hasOnlyFiles(oldName, newName);
+        assertThat(copy.get(oldName)).hasNumberOfCommits(1).hasLinesOfCode(7);
+        assertThat(copy.get(newName)).hasNumberOfCommits(2).hasLinesOfCode(101);
+    }
+
+    private RepositoryStatistics createStatisticsOfTwoFiles() {
+        var statistics = new RepositoryStatistics("SHA");
+        statistics.addAll(List.of(createCommit("1", "A.java", 100), createCommit("1", "B.java", 50)));
+        return statistics;
+    }
+
+    private CommitDiffItem createMove(
+            final String id, final String oldName, final String newName, final int addedLines) {
+        return createCommit(id, newName, addedLines).setOldPath(TreeString.valueOf(oldName));
+    }
+
+    private CommitDiffItem createCommit(final String id, final String fileName, final int addedLines) {
+        return new CommitDiffItem(id, "author", 1).addLines(addedLines).setNewPath(TreeString.valueOf(fileName));
     }
 }
