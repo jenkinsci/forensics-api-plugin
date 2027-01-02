@@ -1,18 +1,11 @@
 package io.jenkins.plugins.forensics.miner;
 
-import edu.hm.hafner.echarts.Build;
-import edu.hm.hafner.echarts.BuildResult;
 import edu.hm.hafner.echarts.ChartModelConfiguration;
 import edu.hm.hafner.echarts.line.LinesChartModel;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import hudson.model.InvisibleAction;
 import hudson.model.Job;
-import hudson.model.Run;
 import io.jenkins.plugins.echarts.AsyncConfigurableTrendChart;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Optional;
 import org.apache.commons.lang3.Strings;
 import org.kohsuke.stapler.bind.JavaScriptMethod;
 import tools.jackson.core.JacksonException;
@@ -55,8 +48,7 @@ public class CommitStatisticsJobAction extends InvisibleAction implements AsyncC
 
         var chart = getChart(configuration);
 
-        Iterable<? extends BuildResult<CommitStatisticsBuildAction>> buildHistory =
-                createBuildHistory(modelConfiguration.getBuildCount());
+        var buildHistory = createBuildHistory();
         if (chart == ChartType.DELTA) {
             return new AddedVersusDeletedLinesTrendChart()
                     .create(
@@ -99,36 +91,12 @@ public class CommitStatisticsJobAction extends InvisibleAction implements AsyncC
         return node.get(property);
     }
 
-    private Iterable<? extends BuildResult<CommitStatisticsBuildAction>> createBuildHistory(final int buildCount) {
-        List<BuildResult<CommitStatisticsBuildAction>> history = new ArrayList<>();
-        for (Run<?, ?> run = owner.getLastCompletedBuild(); run != null; run = run.getPreviousBuild()) {
-            Optional<CommitStatisticsBuildAction> latestAction =
-                    run.getActions(CommitStatisticsBuildAction.class).stream()
-                            .filter(a -> scmKey.equals(a.getScmKey()))
-                            .findAny();
-            if (latestAction.isPresent()) {
-                int buildTimeInSeconds = (int) (run.getTimeInMillis() / 1000);
-                var build = new Build(run.getNumber(), run.getDisplayName(), buildTimeInSeconds);
-
-                history.add(new BuildResult<>(build, latestAction.get()));
-            }
-
-            if (buildCount > 0 && history.size() >= buildCount) {
-                break;
-            }
-        }
-
-        return history;
+    private CommitStatisticsHistory createBuildHistory() {
+        return new CommitStatisticsHistory(owner.getLastCompletedBuild(), scmKey);
     }
 
     @Override
     public boolean isTrendVisible() {
-        Iterable<? extends BuildResult<CommitStatisticsBuildAction>> results = createBuildHistory(2);
-        Iterator<? extends BuildResult<CommitStatisticsBuildAction>> iterator = results.iterator();
-
-        if (iterator.hasNext()) {
-            iterator.next();
-        }
-        return iterator.hasNext();
+        return createBuildHistory().hasMultipleResults();
     }
 }
