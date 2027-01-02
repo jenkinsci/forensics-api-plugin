@@ -225,10 +225,6 @@
         <groupId>org.assertj</groupId>
         <artifactId>assertj-assertions-generator-maven-plugin</artifactId>
         <configuration>
-          <classes>
-            <param>edu.hm.hafner.coverage.Node</param>
-            <param>edu.hm.hafner.coverage.FileNode</param>
-          </classes>
           <packages combine.children="append">
             <package>io.jenkins.plugins.forensics</package>
           </packages>

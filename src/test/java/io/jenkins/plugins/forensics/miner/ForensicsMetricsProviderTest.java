@@ -81,7 +81,7 @@ class ForensicsMetricsProviderTest {
                 .extracting(FileNode::getRelativePath)
                 .containsExactly("src/main/java/A.java", "B.java");
         assertThat(tree.getAllFileNodes()).first().satisfies(file -> {
-            assertThat(file).hasName("A.java");
+            assertThat(file.getName()).isEqualTo("A.java");
             assertThat(file.getValue(Metric.AUTHORS)).contains(new Value(Metric.AUTHORS, 2));
             assertThat(file.getValue(Metric.COMMITS)).contains(new Value(Metric.COMMITS, 5));
             assertThat(file.getValue(Metric.CODE_CHURN)).contains(new Value(Metric.CODE_CHURN, 100));
