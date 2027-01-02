@@ -101,7 +101,6 @@ public class RepositoryMinerStep extends Recorder implements SimpleBuildStep {
 
     private void mineRepositories(final Run<?, ?> run, final FilePath workspace, final TaskListener listener)
             throws InterruptedException {
-        int number = 0;
         for (SCM repository : new ScmResolver().getScms(run, getScm())) {
             long startOfMining = System.nanoTime();
             var logHandler = new LogHandler(listener, "Forensics");
@@ -118,10 +117,33 @@ public class RepositoryMinerStep extends Recorder implements SimpleBuildStep {
 
             logHandler.log(logger);
             int miningDurationSeconds = (int) (1 + (System.nanoTime() - startOfMining) / 1_000_000_000L);
-            run.addAction(new ForensicsBuildAction(
-                    run, addedRepositoryStatistics, miningDurationSeconds, repository.getKey(), number));
+            attachResult(run, addedRepositoryStatistics, miningDurationSeconds, repository.getKey());
+        }
+    }
 
-            number++;
+    /**
+     * Attaches the statistics to the build. A build might contain several results since this step can be invoked several
+     * times (even in parallel). Each result needs a unique number since the URL and the name of the persisted file are
+     * derived from it.
+     *
+     * @param run
+     *         the build to attach the result to
+     * @param statistics
+     *         the statistics of the repository
+     * @param miningDurationSeconds
+     *         the duration of the mining operation in [s]
+     * @param scmKey
+     *         key of the repository
+     */
+    @SuppressWarnings("PMD.AvoidSynchronizedStatement") // a shared lock would block the results of all other builds
+    private void attachResult(
+            final Run<?, ?> run,
+            final RepositoryStatistics statistics,
+            final int miningDurationSeconds,
+            final String scmKey) {
+        synchronized (run) {
+            int number = run.getActions(ForensicsBuildAction.class).size();
+            run.addAction(new ForensicsBuildAction(run, statistics, miningDurationSeconds, scmKey, number));
         }
     }
 
