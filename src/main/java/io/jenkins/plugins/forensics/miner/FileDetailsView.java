@@ -5,6 +5,7 @@ import edu.hm.hafner.echarts.line.LineSeries.FilledMode;
 import edu.hm.hafner.echarts.line.LineSeries.StackedMode;
 import edu.hm.hafner.echarts.line.LinesChartModel;
 import edu.hm.hafner.echarts.line.LinesDataSet;
+import hudson.Util;
 import hudson.model.ModelObject;
 import hudson.model.Run;
 import io.jenkins.plugins.datatables.DefaultAsyncTableContentProvider;
@@ -171,7 +172,7 @@ public class FileDetailsView extends DefaultAsyncTableContentProvider implements
 
         ForensicsRow(final CommitDiffItem commit, final CommitDecorator decorator) {
             id = decorator.asLink(commit.getId());
-            author = commit.getAuthor();
+            author = Util.escape(commit.getAuthor());
             totalAddedLines = commit.getTotalAddedLines();
             totalDeletedLines = commit.getTotalDeletedLines();
         }
